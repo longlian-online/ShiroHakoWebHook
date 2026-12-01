@@ -37,6 +37,10 @@ edgeone makers deploy -n shirohako-webhook
 
 在腾讯云 EdgeOne Makers 控制台导入本仓库，平台会自动识别 `package.json` 与 `cloud-functions/[[default]].js` 并完成构建部署。
 
+### 签名验证（可选）
+
+在 EdgeOne Makers 控制台环境变量中配置 `SHIROHAKO_WEBHOOK_SECRET`（白箱创建端点时生成的 `whsec_...` 密钥），服务会自动校验请求头 `X-Longlian-Timestamp` 与 `X-Longlian-Signature`（`sha256=HMAC-SHA256(secret, "{timestamp}.{rawBody}")`）。未配置时跳过验签。
+
 ## 本地调试
 
 ```bash
