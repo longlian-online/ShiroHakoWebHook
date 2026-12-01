@@ -1,0 +1,12 @@
+{
+  "name": "shirohako-webhook-example",
+  "version": "1.0.0",
+  "description": "白箱 (ShiroHako) Webhook 接收示例，基于 Hono 构建，支持一键部署到腾讯云 EdgeOne Makers",
+  "type": "module",
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
