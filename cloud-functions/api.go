@@ -90,11 +90,16 @@ func handleWebhook(c *gin.Context) {
 	}
 
 	// 若环境变量配置了 SHIROHAKO_WEBHOOK_SECRET（whsec_...），则校验 X-Longlian-Signature
+	verified := false
 	if secret := os.Getenv("SHIROHAKO_WEBHOOK_SECRET"); secret != "" {
 		if !verifySignature(secret, c.GetHeader("X-Longlian-Timestamp"), c.GetHeader("X-Longlian-Signature"), rawBody) {
-			c.JSON(http.StatusUnauthorized, gin.H{"ok": false, "error": "Invalid signature"})
+			log.Println("[白箱 Webhook] 签名校验失败")
+			c.JSON(http.StatusUnauthorized, gin.H{"ok": false, "verified": false, "error": "Invalid signature"})
 			return
 		}
+		verified = true
+	} else {
+		log.Println("[白箱 Webhook] 未检测到 SHIROHAKO_WEBHOOK_SECRET，跳过签名校验")
 	}
 
 	var envelope WebhookEnvelope
@@ -120,6 +125,7 @@ func handleWebhook(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"ok":         true,
+		"verified":   verified,
 		"eventId":    envelope.EventID,
 		"eventType":  eventType,
 		"deliveryId": deliveryID,
