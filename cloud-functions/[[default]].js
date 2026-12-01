@@ -1,9 +1,9 @@
+import { getRequestListener } from '@hono/node-server';
 import app from '../src/app.js';
 
 /**
- * EdgeOne Makers Node.js 云函数全路径入口（[[default]].js 捕获所有路由）
- * 将平台传入的 Web Standard Request 与环境变量转交给 Hono 处理
+ * EdgeOne Makers Node.js 云函数全路径入口（[[default]].js）
+ * 部署构建器期望 export default 一个标准的 Node.js (req, res) 请求处理函数（与 Express 一致），
+ * 因此使用 @hono/node-server 的 getRequestListener 将 Hono 适配为 Node.js (req, res) handler
  */
-export function onRequest(context) {
-  return app.fetch(context.request, context.env, context);
-}
+export default getRequestListener(app.fetch);

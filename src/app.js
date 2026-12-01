@@ -31,7 +31,7 @@ app.get('/', (c) => {
 app.post('/webhook', async (c) => {
   // 先读取原始文本请求体，以便后续进行签名校验
   const rawBody = await c.req.text();
-  const secret = c.env?.SHIROHAKO_WEBHOOK_SECRET;
+  const secret = c.env?.SHIROHAKO_WEBHOOK_SECRET || process.env.SHIROHAKO_WEBHOOK_SECRET;
 
   // 若在环境变量中配置了密钥（whsec_...），则强制校验签名；未配置时跳过，方便本地或初次调试
   if (secret) {
