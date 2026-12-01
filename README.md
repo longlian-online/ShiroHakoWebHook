@@ -12,8 +12,6 @@
 ├── src/
 │   ├── app.js           # Hono 应用（GET / 与 POST /webhook）
 │   └── formatter.js     # 11 种 Webhook 事件的人类可读文案格式化
-├── test/
-│   └── webhook.test.js  # 单元测试
 └── package.json
 ```
 
@@ -39,12 +37,8 @@ edgeone makers deploy -n shirohako-webhook
 
 在腾讯云 EdgeOne Makers 控制台导入本仓库，平台会自动识别 `package.json` 与 `cloud-functions/[[default]].js` 并完成构建部署。
 
-## 本地调试与测试
+## 本地调试
 
 ```bash
-# 使用 EdgeOne CLI 启动本地服务（端口 8088）
 edgeone makers dev
-
-# 运行单元测试
-npm test
 ```
