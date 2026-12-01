@@ -19,6 +19,7 @@ const TARGET_TYPE_LABELS = {
   item: '项目',
 };
 
+// 各事件类型对应的文案格式化函数，参考：https://app.shirohako.cn/docs/webhook
 const EVENT_FORMATTERS = {
   'webhook.ping': (payload) => {
     const { data = {} } = payload;
