@@ -11,8 +11,7 @@ app.get('/', (c) => {
     docs: 'https://app.shirohako.cn/docs/webhook',
     endpoints: {
       health: 'GET /health',
-      unifiedWebhook: 'POST /webhook',
-      eventWebhook: 'POST /webhook/:eventType',
+      webhook: 'POST /webhook',
     },
     supportedEvents: SUPPORTED_EVENTS,
   });
@@ -22,7 +21,7 @@ app.get('/health', (c) => {
   return c.json({ ok: true });
 });
 
-async function handleWebhook(c, routeEventType) {
+async function handleWebhook(c) {
   const rawBody = await c.req.text();
   const headerEvent = c.req.header('X-Longlian-Event');
   const deliveryId = c.req.header('X-Longlian-Delivery');
@@ -55,8 +54,7 @@ async function handleWebhook(c, routeEventType) {
     return c.json({ ok: false, error: 'Invalid JSON body' }, 400);
   }
 
-  const normalizedRouteEvent = routeEventType === 'ping' ? 'webhook.ping' : routeEventType;
-  const eventType = payload.eventType || headerEvent || normalizedRouteEvent || 'unknown';
+  const eventType = payload.eventType || headerEvent || 'unknown';
   const message = formatWebhookMessage(payload, {
     eventTypeOverride: eventType,
     deliveryId,
@@ -73,7 +71,6 @@ async function handleWebhook(c, routeEventType) {
   });
 }
 
-app.post('/webhook', (c) => handleWebhook(c));
-app.post('/webhook/:eventType', (c) => handleWebhook(c, c.req.param('eventType')));
+app.post('/webhook', handleWebhook);
 
 export default app;

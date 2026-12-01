@@ -24,8 +24,7 @@
 
 - `GET /`：查看服务信息、端点列表与支持的事件类型
 - `GET /health`：健康检查
-- `POST /webhook`：统一接收所有白箱 Webhook 事件（推荐配置为订阅 `*` 的端点 URL）
-- `POST /webhook/:eventType`：按事件类型接收（如 `/webhook/task.submitted`、`/webhook/ping`）
+- `POST /webhook`：接收白箱推送的所有 Webhook 事件（根据请求体 `eventType` 与请求头 `X-Longlian-Event` 分发格式化）
 
 已内置格式化文案的全部 11 种白箱 Webhook 事件：
 

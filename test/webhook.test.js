@@ -24,7 +24,7 @@ const BASE_USER = {
 const EVENT_CASES = [
   {
     eventType: 'webhook.ping',
-    path: '/webhook/ping',
+    path: '/webhook',
     data: { endpointId: '2127762279164235778', message: 'pong' },
     expectedText: '连通性测试成功',
   },
@@ -63,7 +63,7 @@ const EVENT_CASES = [
   },
   {
     eventType: 'task.claimed',
-    path: '/webhook/task.claimed',
+    path: '/webhook',
     data: {
       project: BASE_PROJECT,
       item: BASE_ITEM,
